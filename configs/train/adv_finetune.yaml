@@ -1,0 +1,21 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+# Adversarial fine-tuning: pretraining objective + multi-scale STFT discriminator, cosine LR.
+defaults_from: pretrain
+trainer: adversarial
+lr: 7.0e-5
+warmup: 2000
+decay: cosine
+min_lr: 3.0e-6
+total_steps: 100000
+loss_weights:
+  adv: 5.0                       # ramped from 0 over adversarial.adv_warmup steps
+  feat: 5.0
+adversarial:
+  n_ffts: [2048, 512, 128]
+  filters: 32
+  crop_seconds: 2.0              # shared random crop scored by the discriminator
+  adv_warmup: 2000

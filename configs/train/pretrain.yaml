@@ -1,0 +1,38 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+# Supervised pretraining: balanced reconstruction objective, warmup then constant LR.
+trainer: separation
+seed: 2036
+total_steps: 100000
+global_batch_size: 128           # items per optimizer step, over all GPUs and accumulation
+batch_size: 1                    # items per GPU per micro-step; accumulation fills the rest
+lr: 3.0e-4
+warmup: 2000
+decay: none                      # none | cosine | wsd (constant, then cosine over the last decay_steps)
+min_lr: 0.0
+betas: [0.9, 0.99]
+weight_decay: 0.0
+clip_grad: 1.0
+compile: true                    # torch.compile the attention blocks
+objective:
+  spec_rows_per_item: 2          # present slots per item seen by the spectral losses
+  spec_floor_db: -60.0
+  silence_db: -100.0
+loss_weights:                    # gradient shares in the balancer
+  l1: 1.0
+  mel: 1.0
+  cstft: 2.0
+  absent: 0.14
+  remix: 1.0
+  additivity: 0.5
+balancer_ema: 0.999
+best_metric: si_sdr              # validation metric that selects best.pt (higher is better)
+valid_samples: 512
+valid_workers: 0                 # DataLoader workers for validation (0: main process, no spawn cost)
+log_every: 50
+valid_every: 1000
+save_every: 1000
+init_from: null                  # weights to start from (a training checkpoint)

@@ -1,0 +1,16 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+# Test evaluation during training: every `every` steps the trainer writes a weights snapshot and
+# submits a job that scores it on a window set (a name under `eval_sets` in env.yaml, or the bundled
+# `moisesdb_test_windows`), so training never waits for it.
+# Opt-in, and tested on Slurm clusters only: set slurm.partition, slurm.account and slurm.eval_qos in
+# env.yaml, then train with eval.async_eval=true. Off (the default), training still validates and keeps
+# best.pt; score any checkpoint afterwards with `pixi run evaluate`.
+async_eval: false
+every: 10000
+set: moisesdb_test_windows
+# {checkpoint}, {output} and {step} are filled in by the trainer.
+async_command: "sbatch --partition=${env.slurm.partition} --account=${env.slurm.account} --qos=${env.slurm.eval_qos} scripts/slurm/eval.sbatch {checkpoint} {output} ${eval.set}"

@@ -1,0 +1,16 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+# Your own multi-stem corpus: manifests written by scripts/prepare_stems.py.
+root: ${env.data_root}
+train_manifest: ${env.manifest_dir}/stems_train.jsonl
+valid_manifest: ${env.manifest_dir}/stems_val.jsonl
+num_workers: 10
+augment:
+  p_complement: 0.1              # top up missing slots with stems from other tracks
+  p_time_stretch: 0.25
+  stretch_ranges: [[0.8, 0.9], [1.1, 1.2]]
+  p_tail_silence: 0.1
+  tail_silence_range: [0.05, 0.5]

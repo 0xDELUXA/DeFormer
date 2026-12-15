@@ -1,0 +1,24 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+# DeFormer-S: two down/up-sampling levels, 46.0M parameters.
+sources: [drums, bass, vocals, piano, ac_guitar, e_guitar, wind, pitched_perc, keys, sitar, sfx, strings]
+sample_rate: 44100
+audio_channels: 2
+segment_samples: 176400          # 4.0 s; part of the architecture (fixes the latent grid)
+dims: [4, 256, 512]              # STFT channels, then one width per down/up-sampling level
+nfft: 4096
+hop_size: 1024
+band_ratios: [0.175, 0.392, 0.433]   # low / mid / high share of frequency bins
+band_strides: [1, 4, 16]
+band_kernels: [3, 4, 16]
+band_depths: [3, 2, 1]           # gated conv layers per band in every encoder level
+band_compress: [4, 4, 4]         # conv hidden width = C / compress, per band
+conv_kernel: 3
+slot_width: 512                  # per-slot width inside De-Mix
+n_demix_layers: 6
+mlp_ratio: 4.0
+n_checkpointed: 6                # De-Mix blocks to activation-checkpoint (memory only; fits 80 GB GPUs)
+checkpoint_fusion: true

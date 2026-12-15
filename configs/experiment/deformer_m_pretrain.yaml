@@ -1,0 +1,8 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+# Example: DeFormer-M stage 1 (supervised pretraining) on MoisesDB. Swap `data` for your own corpus.
+defaults: {model: deformer_m, data: moisesdb, train: pretrain, eval: moisesdb}
+name: deformer_m_pretrain

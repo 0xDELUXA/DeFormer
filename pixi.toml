@@ -1,0 +1,28 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+# Environment and entry points:  pixi install  &&  pixi run setup
+[workspace]
+name = "deformer"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64"]
+
+[dependencies]
+python = "3.12.*"
+ffmpeg = "*"
+libsndfile = "*"
+
+[pypi-dependencies]
+deformer = { path = ".", editable = true, extras = ["train", "dev"] }
+
+[tasks]
+setup = { cmd = "python scripts/setup_env.py", description = "create configs/env.yaml and check that every required path is set" }
+prepare-moisesdb = { cmd = "python scripts/prepare_moisesdb.py", description = "unpack MoisesDB and write its manifests: pixi run prepare-moisesdb <moisesdb.zip>" }
+prepare-stems = { cmd = "python scripts/prepare_stems.py", description = "write manifests for your own multi-stem corpus (data_root)" }
+train = { cmd = "python scripts/train.py", description = "train or fine-tune: pixi run train <experiment> [key=value ...]" }
+evaluate = { cmd = "python scripts/evaluate.py", description = "score a checkpoint on a window set" }
+separate = { cmd = "deformer-separate", description = "separate audio files with a checkpoint" }
+test = { cmd = "pytest", description = "unit tests" }
+check-headers = { cmd = "python tools/check_headers.py", description = "check the copyright header of every source file (--fix adds it)" }

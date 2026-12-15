@@ -1,0 +1,33 @@
+# Local pointers (copy configs/env.example.yaml)
+configs/env.yaml
+
+# Data, weights, runs and logs never go into git
+/data/
+/runs/
+/logs/
+/wandb/
+*.th
+*.pt
+*.pth
+*.ckpt
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.jsonl
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+
+# pixi environments (pixi.lock is committed: it pins the environment the reported scores were measured in)
+.pixi/
