@@ -10,8 +10,8 @@ window.DEFORMER_CONTENT = {
     affiliations: ["Meta FAIR", "The Hebrew University of Jerusalem"],
     links: [
       { id: "paper", label: "Paper", href: "", soon: "arXiv soon" },
-      { id: "code", label: "Code", href: "", soon: "coming soon" },
-      { id: "weights", label: "Weights", href: "", soon: "coming soon" },
+      { id: "code", label: "Code", href: "https://github.com/facebookresearch/DeFormer" },
+      { id: "weights", label: "Weights", href: "https://huggingface.co/facebook/DeFormer" },
       { id: "cite", label: "Cite", action: "cite" },
       { id: "examples", label: "Listen", href: "#/examples" }
     ],
