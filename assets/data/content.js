@@ -23,7 +23,7 @@ window.DEFORMER_CONTENT = {
     ],
     /* Google Analytics 4 measurement ID; empty disables analytics. It loads only on the listed hosts. */
     analytics: { gaId: "G-X6ZMF2HQ0D", hosts: ["github.io"] },
-    bibtex: "@misc{deformer2026,\n  title         = {DeFormer: Latent-Based Music Source Separation Beyond Four Stems},\n  author        = {Tal, Or and Adi, Yossi},\n  year          = {2026},\n  eprint        = {2612.27220},\n  archivePrefix = {arXiv},\n  url           = {https://arxiv.org/abs/2612.27220}\n}"
+    bibtex: "@inproceedings{deformer2027,\n  title     = {DeFormer: Latent-Based Music Source Separation Beyond Four Stems},\n  author    = {Tal, Or and Adi, Yossi},\n  booktitle = {International Conference on Learning Representations (ICLR)},\n  year      = {2027},\n  url       = {https://arxiv.org/abs/2612.27220}\n}"
   },
 
   home: {
