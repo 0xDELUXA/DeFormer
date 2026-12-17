@@ -21,8 +21,9 @@ window.DEFORMER_CONTENT = {
       { label: "Terms of Use", href: "https://opensource.fb.com/legal/terms/" },
       { label: "Cookie Policy", href: "https://opensource.fb.com/legal/cookie-policy/", ifAnalytics: true }
     ],
-    /* Google Analytics 4 measurement ID; empty disables analytics. It loads only on the listed hosts. */
-    analytics: { gaId: "", hosts: ["github.io"] },
+    /* Google Analytics 4 measurement ID; empty disables analytics. It loads only on the listed hosts.
+     * gtmId records the Google Tag Manager container that index.html loads (it shows the Cookie Policy link). */
+    analytics: { gaId: "", gtmId: "GTM-MD66FL9X", hosts: ["github.io"] },
     bibtex: "@misc{deformer2026,\n  title         = {DeFormer: Latent-Based Music Source Separation Beyond Four Stems},\n  author        = {Tal, Or and Adi, Yossi},\n  year          = {2026},\n  eprint        = {2612.27220},\n  archivePrefix = {arXiv},\n  url           = {https://arxiv.org/abs/2612.27220}\n}"
   },
 

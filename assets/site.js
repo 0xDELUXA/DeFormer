@@ -99,7 +99,7 @@
       "</nav></div></header>" +
       '<main class="df-main" id="df-main" tabindex="-1"></main>' +
       '<footer class="df-footer"><div class="df-container df-footer-inner"><span>' + esc(C.site.footer) + "</span>" +
-      '<span class="df-legal">' + (C.site.legal || []).filter(function (l) { return !l.ifAnalytics || !!(C.site.analytics || {}).gaId; }).map(function (l) { return '<a href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>"; }).join("") + "</span></div></footer>";
+      '<span class="df-legal">' + (C.site.legal || []).filter(function (l) { var a = C.site.analytics || {}; return !l.ifAnalytics || !!(a.gaId || a.gtmId); }).map(function (l) { return '<a href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>"; }).join("") + "</span></div></footer>";
     window.addEventListener("scroll", function () {
       document.getElementById("df-topbar").classList.toggle("is-scrolled", window.scrollY > 4);
     }, { passive: true });
