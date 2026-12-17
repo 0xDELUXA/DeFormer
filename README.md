@@ -193,13 +193,12 @@ Check yours with `pixi run python -c "import torch; print(torch.version.cuda, to
 ## Citation
 
 ```bibtex
-@misc{deformer2026,
-  title         = {DeFormer: Latent-Based Music Source Separation Beyond Four Stems},
-  author        = {Tal, Or and Adi, Yossi},
-  year          = {2026},
-  eprint        = {2612.27220},
-  archivePrefix = {arXiv},
-  url           = {https://arxiv.org/abs/2612.27220}
+@inproceedings{deformer2027,
+  title     = {DeFormer: Latent-Based Music Source Separation Beyond Four Stems},
+  author    = {Tal, Or and Adi, Yossi},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2612.27220}
 }
 ```
 
