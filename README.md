@@ -1,7 +1,7 @@
 # DeFormer
 
 This is the official release of **DeFormer: Latent-Based Music Source Separation Beyond Four Stems**: code and checkpoints for separating a stereo mixture into 12 instrument-family stems.\
-[Project-Page](https://facebookresearch.github.io/DeFormer/) :: [Paper](TODO-paper-link)
+[Project-Page](https://facebookresearch.github.io/DeFormer/) :: [Paper](https://arxiv.org/pdf/2612.27220)
 
 Stems, in output order: `drums, bass, vocals, piano, ac_guitar, e_guitar, wind, pitched_perc, keys,
 sitar, sfx, strings`.
@@ -193,10 +193,13 @@ Check yours with `pixi run python -c "import torch; print(torch.version.cuda, to
 ## Citation
 
 ```bibtex
-@misc{deformer2027,
-  title  = {DeFormer: Latent-Based Music Source Separation Beyond Four Stems},
-  author = {Tal, Or and Adi, Yossi},
-  year   = {2027}
+@misc{deformer2026,
+  title         = {DeFormer: Latent-Based Music Source Separation Beyond Four Stems},
+  author        = {Tal, Or and Adi, Yossi},
+  year          = {2026},
+  eprint        = {2612.27220},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2612.27220}
 }
 ```
 

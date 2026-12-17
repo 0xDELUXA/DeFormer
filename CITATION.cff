@@ -12,12 +12,13 @@ authors:
   - family-names: "Adi"
     given-names: "Yossi"
 preferred-citation:
-  type: conference-paper
+  type: article
   title: "DeFormer: Latent-Based Music Source Separation Beyond Four Stems"
   authors:
     - family-names: "Tal"
       given-names: "Or"
     - family-names: "Adi"
       given-names: "Yossi"
-  collection-title: "International Conference on Learning Representations (ICLR)"
-  year: 2027
+  journal: "arXiv preprint arXiv:2612.27220"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.27220"
