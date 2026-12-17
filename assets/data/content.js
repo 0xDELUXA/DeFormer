@@ -9,7 +9,7 @@ window.DEFORMER_CONTENT = {
     ],
     affiliations: ["Meta FAIR", "The Hebrew University of Jerusalem"],
     links: [
-      { id: "paper", label: "Paper", href: "", soon: "arXiv soon" },
+      { id: "paper", label: "Paper", href: "https://arxiv.org/pdf/2612.27220" },
       { id: "code", label: "Code", href: "https://github.com/facebookresearch/DeFormer" },
       { id: "weights", label: "Weights", href: "https://huggingface.co/facebook/DeFormer" },
       { id: "cite", label: "Cite", action: "cite" },
@@ -23,7 +23,7 @@ window.DEFORMER_CONTENT = {
     ],
     /* Google Analytics 4 measurement ID; empty disables analytics. It loads only on the listed hosts. */
     analytics: { gaId: "", hosts: ["github.io"] },
-    bibtex: "@misc{deformer2027,\n  title  = {DeFormer: Latent-Based Music Source Separation Beyond Four Stems},\n  author = {Tal, Or and Adi, Yossi},\n  year   = {2027}\n}"
+    bibtex: "@misc{deformer2026,\n  title         = {DeFormer: Latent-Based Music Source Separation Beyond Four Stems},\n  author        = {Tal, Or and Adi, Yossi},\n  year          = {2026},\n  eprint        = {2612.27220},\n  archivePrefix = {arXiv},\n  url           = {https://arxiv.org/abs/2612.27220}\n}"
   },
 
   home: {
