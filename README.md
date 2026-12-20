@@ -118,6 +118,10 @@ pixi run prepare-stems            # --splits splits.csv to fix the train/val/tes
 pixi run separate --ckpt deformer_m.pt song.wav -o separated/
 ```
 
+If the GPU runs out of memory, add `--low-memory` (`deformer.low_memory.LowMemorySeparator` in Python). It runs
+the large layers in slices and fits on 16 GB GPUs. The outputs match the default up to bf16 rounding
+(MoisesDB scores within 0.01 dB of the table above).
+
 ```python
 from deformer import Separator, load_model, read_audio, write_audio
 
