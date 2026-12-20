@@ -12,12 +12,15 @@ writes separated/<song>/<slot>.wav for every slot (or only --stems).
 from __future__ import annotations
 
 import argparse
+import contextlib
+import sys
 from pathlib import Path
 
 import torch
 
 from .inference import load_model, read_audio, write_audio
 from .separators import add_separator_args, build_separator
+from .utils.progress import progress_line
 
 
 def parse_args(argv=None) -> argparse.Namespace:
@@ -43,7 +46,9 @@ def main(argv=None) -> None:
     subtype = "FLOAT" if args.format == "wav" else "PCM_24"
     for path in args.inputs:
         wav, sr = read_audio(path)
-        for name, stem in separator.separate(wav, sr, stems).items():
+        with progress_line(separator) if sys.stderr.isatty() else contextlib.nullcontext():
+            separated = separator.separate(wav, sr, stems)
+        for name, stem in separated.items():
             write_audio(args.out / path.stem / f"{name}.{args.format}", stem, sr, subtype)
         print(f"{path} -> {args.out / path.stem}")
 
