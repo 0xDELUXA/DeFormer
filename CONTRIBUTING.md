@@ -16,7 +16,33 @@ We actively welcome your pull requests.
 3. If you've changed APIs, update the documentation.
 4. Ensure the test suite passes (`pixi run test`).
 5. Make sure your code lints, and that `pixi run check-headers` passes.
-6. If you haven't already, complete the Contributor License Agreement ("CLA").
+6. If your change touches the separation path, show that the evaluation scores of the released
+   checkpoints are unchanged (see below), and paste the results in the pull request.
+7. If you haven't already, complete the Contributor License Agreement ("CLA").
+
+## Checking that the evaluation scores are unchanged
+The scores in the README are part of the release: a change must not move them unless that is its
+purpose. Run this check when your pull request touches the code that produces the stems or the
+scores: `deformer/model/`, `deformer/inference.py`, `deformer/evaluate.py`, `deformer/metrics.py`,
+`deformer/data/`, or a new inference option.
+
+1. Prepare MoisesDB once: download it from [music.ai](https://music.ai/research/), then
+   `pixi run prepare-moisesdb /path/to/moisesdb.zip`.
+2. Download the released checkpoints:
+   `hf download facebook/DeFormer config.json deformer_paper.pt deformer_paper_adv.pt deformer_s.pt deformer_m.pt --local-dir checkpoints/`.
+3. Evaluate every checkpoint on `main` and on your branch, on the same machine, and on your branch
+   with any new option turned on:
+   ```bash
+   pixi run evaluate --checkpoint checkpoints/deformer_s.pt --set moisesdb_test_windows --output results/<branch>_deformer_s.json
+   ```
+4. Compare the summaries (per stem, All and No-VDB) with each other and with the MoisesDB table in the
+   README. They must match to two decimals. Paste the comparison table into the pull request, together
+   with your GPU, PyTorch version and whether you used `pixi install --frozen`.
+
+The README scores were measured on an NVIDIA H100 with the environment pinned by `pixi.lock`; other
+hardware can differ in the last digit, which is why `main` is evaluated on your machine too. A change
+that is meant to change the outputs (for example, a faster but less precise option) must be opt-in and
+off by default, and must report the score change for every checkpoint.
 
 ## Contributor License Agreement ("CLA")
 In order to accept your pull request, we need you to submit a CLA. You only need
