@@ -23,10 +23,14 @@ import typing as tp
 from .inference import Separator
 from .low_memory import LowMemorySeparator
 from .model import DeFormer
+from .mps import MPSSeparator, MPSLowMemorySeparator
+from .utils import resolve_device
 
 SEPARATORS: tp.Dict[str, tp.Type[Separator]] = {
     "default": Separator,
     "low_memory": LowMemorySeparator,
+    "mps": MPSSeparator,
+    "mps_low_memory": MPSLowMemorySeparator,
 }
 # Separator constructor arguments that may come from the command line.
 _SEPARATOR_KWARGS = ("overlap", "batch_size")
@@ -35,11 +39,28 @@ _SEPARATOR_KWARGS = ("overlap", "batch_size")
 def add_separator_args(parser: argparse.ArgumentParser) -> None:
     """Add the options that choose and configure the separator."""
     parser.add_argument("--low-memory", action="store_true", help="run the large layers in slices (fits 16 GB GPUs)")
+    parser.add_argument("--mps-inference", action=argparse.BooleanOptionalAction, default=None,
+                        help="use the MPS inference path (default: on for --device mps)")
+
+
+def _mps_enabled(args: argparse.Namespace) -> bool:
+    """Whether the parsed options ask for the MPS path; by default it follows `--device`."""
+    mps = getattr(args, "mps_inference", None)
+    if mps is not None:
+        return bool(mps)
+    device = getattr(args, "device", None)
+    return device is not None and resolve_device(device).type == "mps"
 
 
 def separator_name(args: argparse.Namespace) -> str:
     """Registry name of the separator that the parsed options ask for."""
-    return "low_memory" if getattr(args, "low_memory", False) else "default"
+    mps = _mps_enabled(args)
+    low_memory = getattr(args, "low_memory", False)
+    if mps and low_memory:
+        return "mps_low_memory"
+    if mps:
+        return "mps"
+    return "low_memory" if low_memory else "default"
 
 
 def build_separator(args: argparse.Namespace, model: DeFormer) -> Separator:
