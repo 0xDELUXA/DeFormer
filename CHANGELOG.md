@@ -9,6 +9,12 @@ All notable changes to this project are documented in this file.
   slices, cutting peak GPU memory per 4 s window from about 23-25 GiB to 5-7 GiB (H100, released
   checkpoints). Outputs match the default up to bf16 rounding: MoisesDB scores stay within 0.01 dB.
   `Separator` and the default path are unchanged. (#4, thanks @0xDELUXA)
+- Apple Silicon (MPS) inference: `--device mps` in `deformer-separate` and `scripts/evaluate.py` (the
+  default `--device auto` picks CUDA, then MPS, then CPU; `--no-mps-inference` turns the MPS path off),
+  and `deformer.mps.MPSSeparator` in Python. It can be combined with `--low-memory`. It runs in bf16
+  with tiled attention and decodes one stem at a time to bound memory. MoisesDB scores match the
+  default within about 0.1 dB (within 0.015 dB on All). `Separator` and the CUDA and CPU paths are
+  unchanged. (#1, thanks @djtuBIG-MaliceX)
 
 ## [1.0.0]
 
